@@ -32,7 +32,8 @@ Capitalized the first word of all aria-label values in index.html.
    <!-- begin set up of skip links 
      added id's to major sections and created rest of skip links, and moved to appopriate location, adjusted aria label to avoid dash-->
     <nav class="skip-link" aria-label="Skip links">
-        <a href="#primary-nav">Skip to Primary Navigation</a>
+     
+        <a href="#main-nav" >Skip to Main Navigation</a>
         <a href="#main-content">Skip to Main Content</a>
         <a href="#spotlight">Skip to Spotlight</a>
         <a href="#education">Skip to Education</a>
@@ -42,16 +43,20 @@ Capitalized the first word of all aria-label values in index.html.
     <header>
         <img src="images/logo-pawsitive-futures-logo.png" alt="Pawsitive Futures Logo"> 
         <h1>Pawsitive Futures</h1>
-        <button type="button">Adopt Now</button>
-        <button type="button">Donate Now</button>
+        <!-- added classses to buttons to target in css -->
+        <button type="button" class="adopt-btn">Adopt Now</button>
+        <button type="button" class="donate-btn">Donate Now</button>
     </header>
     
     <!-- created mani navigation, adding links to the built pages 
      removed extra aria labels, then ran through ai to see if i was missing any or had more to get rid of
      it told me to add labels to prmary nav and footer nav-->
-    <nav id="primary-nav" aria-label="Primary navigation">
+    <nav id="main-nav" aria-label="Primary navigation">
         <ul>
-            <li><a href="index.html">Homepage</a></li>
+           <!-- i asked google gemini why my page wasn't maintaininng active status 
+       it said because the html doesn't know what page your on so i need to add an active class to 
+       whatever page you're on in the nav -->
+            <li><a href="index.html" class="active">Homepage</a></li>
             <li><a href="about-us">About Us</a></li>
             <li><a href="meet-the-animals" >Meet The Animals</a></li>
             <li><a href="education" >Education</a></li>
@@ -193,7 +198,7 @@ Capitalized the first word of all aria-label values in index.html.
         </nav>
         <!-- added copyright to footer and image of social media icons, they weren't clickable in 
          the mockup so it is also just the image here -->
-         <img src="images/spotlight-source.jpeg" alt="Social Media Icons">
+         <img src="images/social-icons-brown.png" alt="Social Media Icons">
 
         <p>&copy; Pawsitive Futures Copyright 2026</p>
     </footer>

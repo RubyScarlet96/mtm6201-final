@@ -83,3 +83,205 @@ table {
   font-weight: 700;
   font-style: normal;
 }
+
+/* END OF RESET */
+/* set container max width and align items center, add background color */
+
+.container{
+  max-width: 1200px;
+  margin: 0 auto;
+  background-color: #fff7dd;
+  align-items: center;
+}
+
+/* add skip links to -9999px left so they don't show for people who aren't using a screen reader */
+
+.skip-link {
+  position: absolute;
+  top: absolute;
+  left: -9999px;
+}
+
+/* apply font styles */
+h1, h2, button, a{
+  font-family: "basic-regular", georgia, serif;
+}
+
+h2{
+  color:#ED8319;
+}
+
+h3{
+  font-family: "imprima-regular", sans-serif;
+  color: #fff7dd;
+}
+
+p{
+  font-family: "athiti-regular", times, serif;
+}
+
+/* add in coloured backgrounds and text colours*/
+button{
+  background-color: #fff7dd;
+}
+
+/* add hover state   */
+button:hover{
+  background-color: #Eba307;
+}
+
+/* add active state */
+button:active{
+  background-color: #a66100;
+  color: #fff7dd;
+}
+
+.adopt-btn{
+  background-color: #ED8319;
+}
+
+/* add hover state */
+.adopt-btn:hover{
+  background-color: #eba307;
+}
+
+/* add active state */
+.adopt-btn:active{
+  background-color: #a66100;
+  color: #fff7dd;
+}
+
+.donate-btn{
+  background-color: #EBA307;
+}
+
+/* add hover state */
+.donate-btn:hover{
+  background-color: #ED8319;
+}
+
+/* add active state */
+.donate-btn:active{
+  background-color: #a66100;
+  color: #fff7dd;
+}
+
+.spotlight{
+  background-color: #F0BA6E;
+}
+
+.spotlight h2{
+  color: #000000;
+}
+
+.spotlight h3{
+  color: #A66100;
+}
+
+.banner{
+  background-color: #ED8319;
+}
+.banner h2{
+  color: #FFF7DD;
+}
+
+.current-needs{
+  background-color: #ed8319;
+}
+
+.current-needs h2{
+  color: #FFF7DD;
+}
+
+.donate-now button{
+  background-color: #EBA307;
+}
+
+.donate-now button:hover{
+  background-color: #ED8319;
+}
+
+.donate-now button:active {
+  background-color: #A66100;
+  color: #FFF7DD;
+}
+
+.fairy-tails{
+  background-color: #ED8319;
+}
+
+.fairy-tails h2{
+  color: #FFF7DD;
+}
+
+.reports{
+  background-color: #F0BA6E;
+}
+
+.reports h2{
+  color: #A66100;
+}
+
+.reports button{
+  background-color: #Ed8319;
+}
+
+/* hover state */
+.reports button:hover{
+  background-color: #EBA307;
+}
+
+
+/* active state  */
+.reports button:active{
+  background-color: #a66100;
+  color: #fff7dd;
+}
+
+.involved-pg button{
+  background-color: #Eba307;
+}
+
+/* add hover state */
+.involved-pg button:hover{
+  background-color: #ED8319;
+}
+
+/* add active state */
+.involved-pg button:active{
+  background-color: #a66100;
+  color: #fff7dd;
+}
+
+.events h2{
+  color: #fff7dd;
+}
+
+footer{
+  font-family: "athiti-medium", times, serif;
+  background-color: #F0BA6E; 
+  color:black;
+}
+
+/* style nav */
+ul li a{
+  text-decoration: none;
+  color: #000000;
+}
+
+/* specifically target each anchor */
+#main-nav li a{
+  background-color: #f0ba6e;
+}
+
+/* add hover */
+#main-nav li a:hover{
+  background-color: #ed8319;
+}
+
+/* add active state */
+#main-nav li a.active,
+#main-nav li a:active{
+  background-color: #a66100;
+  color: #fff7dd;
+}

@@ -39,8 +39,8 @@ other ai prompt: Remove dashes from all alt text in impact.html. after consultin
         <!-- put in header info including logo -->
         <img src="images/logo-pawsitive-futures-logo.png" alt="Pawsitive Futures Logo"> 
         <h1>Pawsitive Futures</h1>
-        <button type="button">Adopt Now</button>
-        <button type="button">Donate Now</button>
+        <button type="button" class="adopt-btn">Adopt Now</button>
+        <button type="button" class="donate-btn">Donate Now</button>
     </header>
  
     <nav id="main-nav" aria-label="Main Navigation">
@@ -51,21 +51,22 @@ other ai prompt: Remove dashes from all alt text in impact.html. after consultin
             <li><a href="meet-the-animals" >Meet The Animals</a></li>
             <li><a href="education" >Education</a></li>
             <li><a href="get-involved.html" >Get Involved</a></li>
-            <li><a href="impact.html" >Impact</a></li>
+            <li><a href="impact.html" class="active">Impact</a></li>
             <li><a href="contact-us" >Contact Us</a></li>
         </ul>
         
     </nav>
 <!-- created structure and sections based on web design - inserted appropirate images and text -->
 
+<!-- added banner here and same with get involved to traget the banner in css -->
 <main id="main-content">
-    <section class="impact">
+    <section class="banner">
     <h2>Impact</h2>
-
+</section>
     <!-- used iframe for embedding video based on adams advice , the video wasn't working at first but then i realized there 
      was a . in between before the b in youtube and when i went to fix that visual studio code prompted me to add the embed part, 
      which i did -->
-
+<section class="impact">
     <iframe src="https://youtube.com/embed/mTkFsaahoyw" title="Pawsitive Futures Impact Video"></iframe>
     <h3>Your Help Matters</h3>
 
@@ -142,8 +143,8 @@ other ai prompt: Remove dashes from all alt text in impact.html. after consultin
     <section id="strategy" class="strategy">
         <h2>Strategy and Milestones</h2>
         <img src="images/Strategy.png" alt="Strategy and milestones">
-        <button type="button">Donate Now</button>
-        <button type="button" aria-label="Learn more about strategy and milestones">Learn More</button>
+        <button type="button" class="donate-btn">Donate Now</button>
+        <button type="button" aria-label="Learn more about strategy and milestones" class="adopt-btn">Learn More</button>
     </section>
 
     <section id="reports" class="reports">
@@ -174,7 +175,7 @@ other ai prompt: Remove dashes from all alt text in impact.html. after consultin
         </nav>
         <!-- added copyright and image of social media icons, they weren't clickable in 
          the mockup so it is also just the image here -->
-         <img src="images/spotlight-source.jpeg" alt="Social Media Icons">
+         <img src="images/social-media-icons.png" alt="Social Media Icons">
 
         <p>&copy; Pawsitive Futures Copyright 2026</p>
     </footer>
