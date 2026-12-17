@@ -10,102 +10,122 @@
     <link href="https://fonts.googleapis.com/css2?family=Athiti:wght@400;500;600;700&family=Basic&family=Imprima&display=swap" rel="stylesheet">
     <link href="styles/styles.css" rel="stylesheet">
 </head>
-<!-- used back to top id on body for anchor tag to work -->
+<!-- used back to top id on body for anchor tag to work
+ 
+used ai prompt in chat:
+add type="button" to all button tags that are missing 
+ it and aria labels to buttons that say learn more so the user knows what they are learning more about and capitalize all first words in aria labels
+ then i had to go back and fix the headers so i made an ai prompt
+ 
+lets change all headers to appropriate for screen readers
+
+make the title in the header h1
+all major section headings also h2
+items within those sections are h3 -->
 <body id="top">
+     <!-- started skip links 
+      finished skip links, moved to appropriate location and added ids-->
+    <nav class="skip-link" aria-label="Skip links">
+        <a href="#main-nav">Skip to Primary Navigation</a>
+        <a href="#main-content">Skip to Main Content</a>
+        <a href="#support">Skip to Support</a>
+        <a href="#careers">Skip to Careers</a>
+        <a href="#events">Skip to Events</a>
+        
+    </nav>
     <!-- added class container to page -->
      <div class="container">
     <header>
         <!-- put in header info including logo -->
-        <img src="images/logo-pawsitive-futures-logo.png"> 
+        <img src="images/logo-pawsitive-futures-logo.png" alt="Pawsitive Futures Logo" class="logo"> 
         <h1>Pawsitive Futures</h1>
-        <button>Adopt Now</button>
-        <button>Donate Now</button>
+        <button type="button">Adopt Now</button>
+        <button type="button">Donate Now</button>
     </header>
-    <!-- started skip links -->
-    <nav class="skip-link" aria-label="skip-links">
-        
-    </nav>
+   
     
-    <nav>
+    <nav id="main-nav" aria-label="Main navigation">
         <!-- created navigation menu with links to built pages -->
         <ul>
-            <li><a href="index.html" aria-label="homepage">Homepage</a></li>
-            <li><a href="about-us" aria-label="about-us">About Us</a></li>
-            <li><a href="meet-the-animals" aria-label="meet-the-animals">Meet The Animals</a></li>
-            <li><a href="education" aria-label="education">Education</a></li>
-            <li><a href="get-involved.html" aria-label="get-involved">Get Involved</a></li>
-            <li><a href="impact.html" aria-label="impact">Impact</a></li>
-            <li><a href="contact-us" aria-label="contact-us">Contact Us</a></li>
+            <li><a href="index.html">Homepage</a></li>
+            <li><a href="about-us" >About Us</a></li>
+            <li><a href="meet-the-animals" >Meet The Animals</a></li>
+            <li><a href="education" >Education</a></li>
+            <li><a href="get-involved.html" >Get Involved</a></li>
+            <li><a href="impact.html" >Impact</a></li>
+            <li><a href="contact-us" >Contact Us</a></li>
         </ul>
         
     </nav>
 <!-- added section based on web design - title, headers, images buttons.etc-->
+ <main id="main-content">
     <section class="get-involved">
-        <h1>Get Involved</h1>
+        <h2>Get Involved</h2>
 
-        <h6>Volunteer</h6>
+        <h3>Volunteer</h3>
         <p>We’re always looking for volunteers! It’s a great way to give back to the community and the animals greatly appreciate it! From playing to cleaning, there’s a lot these animals need.  You must be at least 16 years of age or older to apply. Let us know what animals you prefer to work with dogs, cats or/and bunnies! </p>
-        <button>Learn More</button>
+        <button type="button" aria-label="Learn more about volunteering">Learn More</button>
         <img src="images/volunteer-get-involved.png" alt="volunteer get involved">
 
-        <h6>Foster</h6>
+        <h3>Foster</h3>
         <p>Foster families are incredibly important to our pets! You choose your commitment - short term or long term and we cover the costs. Taking in an animal helps to free up kennel space so we can care beyond our capacity. It helps to socialize the animals and prepare them for a forever home! Its also a good way to test out if your family is ready for adoption!</p>
-        <button>Learn More</button>
+        <button type="button" aria-label="Learn more about fostering">Learn More</button>
         <img src="images/foster-golden-family.jpeg" alt="foster-family">
 
     </section>
 
-    <section class="support">
+    <section id="support" class="support">
         <h2>Support</h2>
 
-        <h4>Donations</h4>
+        <h3>Donations</h3>
         <img src="images/support-1-cat-dog-plaid.jpeg" alt="support cat and dog in plaid">
 
-        <h4>Become A Sponsor</h4>
+        <h3>Become A Sponsor</h3>
         <img src="images/support-02-sponsor-bunny.jpeg" alt="become a sponsor - girl holding bunny">
 
-        <h4>Become A Partner</h4>
+        <h3>Become A Partner</h3>
         <img src="images/support-partner-3-cat-dog.jpeg"alt="become a partner - cat and dog">
 
-        <h4>In Kind Gifts</h4>
+        <h3>In Kind Gifts</h3>
         <img src="images/support-04-in-kind-gifts.jpeg" alt="woman hugging dog with gift">
     </section>
 
-    <section class="careers">
-        <h3>Careers</h3>
+    <section id="careers" class="careers">
+        <h2>Careers</h2>
         <img src="images/careers-01-medical.png" alt="dog treated by veterinarian">
         <p>Medical Team <span></span> Currently Hiring: Veterinary Technician</p>
-        <button>Learn More</button>
+        <button type="button" aria-label="Learn more about veterinary technician careers">Learn More</button>
 
         <img src="images/careers-02-opps-admin.png" alt="cat on desk with admin">
         <p>Operations and Admin<span></span>Currently Hiring : Book Keeper</p>
-        <button>Learn More</button>
+        <button type="button" aria-label="Learn more about book keeper careers">Learn More</button>
 
         <img src="images/careers-03-care.png" alt="dogs waiting for treats for sitting">
         <p>Animal Care and Behaviour<span></span>Not Currently Hiring</p>
-        <button>Learn More</button>
+        <button type="button" aria-label="Learn more about animal care and behaviour careers">Learn More</button>
     </section>
 
-    <section class="events">
-        <h1>Events</h1>
+    <section id="events" class="events">
+        <h2>Events</h2>
         <img src="images/hero-events-yoga-cat.jpeg" alt="events yoga with cat">
     </section>
 
-
+</main>
     </div>
+    
     <!-- added footer nav -->
         <footer>
-        <nav>
+        <nav aria-label="Footer Navigation">
             <ul>
-                <li><a href="about-us" aria-label="about-us">About Us</a></li>
-                <li><a href="careers" aria-label="careers">Careers</a></li>
-                <li><a href="location" aria-label="location">Location</a></li>
-                <li><a href="adopt" aria-label="adopt">Adopt</a></li>
-                <li><a href="donate" aria-label="donate">Donate</a></li>
-                <li><a href="contact-us" aria-label="contact-us">Contact Us</a></li>
-                <li><a href="policy" aria-label="policy">Policy</a></li>
-                <li><a href="social" aria-label="social">Social</a></li>
-                <li><a href="transperency" aria-label="transparency">Transparency</a></li>
+                <li><a href="about-us">About Us</a></li>
+                <li><a href="careers">Careers</a></li>
+                <li><a href="location">Location</a></li>
+                <li><a href="adopt">Adopt</a></li>
+                <li><a href="donate">Donate</a></li>
+                <li><a href="contact-us" >Contact Us</a></li>
+                <li><a href="policy">Policy</a></li>
+                <li><a href="social">Social</a></li>
+                <li><a href="transperency">Transparency</a></li>
             </ul>
         </nav>
         <!-- created copyright and image of social media icons, they weren't clickable in 
@@ -115,7 +135,7 @@
         <p>&copy; Pawsitive Futures Copyright 2026</p>
     </footer>
     <!-- added anchor tag for back to top, copy and pasted info from index page (ai sourced) -->
-      <a href="#top" class="back-to-top" aria-label="back to top">
+      <a href="#top" class="paw-btn back-to-top" >
       <svg id="back-2-top" class="pawprint" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 929.52 929.52" aria-hidden="true">
   <!-- Generator: Adobe Illustrator 30.5.1, SVG Export Plug-In . SVG Version: 2.1.4 Build 3)  -->
   <defs>

@@ -12,35 +12,57 @@
     <link href="https://fonts.googleapis.com/css2?family=Athiti:wght@400;500;600;700&family=Basic&family=Imprima&display=swap" rel="stylesheet">
     <link href="styles/styles.css" rel="stylesheet">
 </head>
+<!-- asked chat to : add type="button" to all button tags that are missing it -->
+
+<!-- i had my headers right the first time, then wanted to change them for to make styling easier
+ but forgot accessibility wise they need to be in order so i used this ai prompt to fix them witht the chat:
+ lets chaneg all headers to appropriate for screen readers
+
+make the title in the header h1
+make the hero banner headers all h2
+all major section headings also h2
+items within those sections are h3
+
+i also used this prompt after running through ai to check for any other errors
+Capitalized the first word of all aria-label values in index.html.
+ -->
 
 <!-- asked google gemini how to create a back to top button it told me to add the id tag top to the body -->
 <body id="top">
+   <!-- begin set up of skip links 
+     added id's to major sections and created rest of skip links, and moved to appopriate location, adjusted aria label to avoid dash-->
+    <nav class="skip-link" aria-label="Skip links">
+        <a href="#primary-nav">Skip to Primary Navigation</a>
+        <a href="#main-content">Skip to Main Content</a>
+        <a href="#spotlight">Skip to Spotlight</a>
+        <a href="#education">Skip to Education</a>
+    </nav>
   <!-- made a class conatiner for the page, added in the loho and header information -->
     <div class="container">
     <header>
-        <img src="images/logo-pawsitive-futures-logo.png"> 
+        <img src="images/logo-pawsitive-futures-logo.png" alt="Pawsitive Futures Logo"> 
         <h1>Pawsitive Futures</h1>
-        <button>Adopt Now</button>
-        <button>Donate Now</button>
+        <button type="button">Adopt Now</button>
+        <button type="button">Donate Now</button>
     </header>
-    <!-- begin set up of skip links -->
-    <nav class="skip-link" aria-label="skip-links">
-        
-    </nav>
-   
-    <!-- created mani navigation, adding links to the built pages -->
-    <nav>
+    
+    <!-- created mani navigation, adding links to the built pages 
+     removed extra aria labels, then ran through ai to see if i was missing any or had more to get rid of
+     it told me to add labels to prmary nav and footer nav-->
+    <nav id="primary-nav" aria-label="Primary navigation">
         <ul>
-            <li><a href="index.html" aria-label="homepage">Homepage</a></li>
-            <li><a href="about-us" aria-label="about-us">About Us</a></li>
-            <li><a href="meet-the-animals" aria-label="meet-the-animals">Meet The Animals</a></li>
-            <li><a href="education" aria-label="education">Education</a></li>
-            <li><a href="get-involved.html" aria-label="get-involved">Get Involved</a></li>
-            <li><a href="impact.html" aria-label="impact">Impact</a></li>
-            <li><a href="contact-us" aria-label="contact-us">Contact Us</a></li>
+            <li><a href="index.html">Homepage</a></li>
+            <li><a href="about-us">About Us</a></li>
+            <li><a href="meet-the-animals" >Meet The Animals</a></li>
+            <li><a href="education" >Education</a></li>
+            <li><a href="get-involved.html" >Get Involved</a></li>
+            <li><a href="impact.html" >Impact</a></li>
+            <li><a href="contact-us" >Contact Us</a></li>
         </ul>
         
     </nav>
+
+    <main id="main-content">
 
     <!-- carousel code from bootstrap, slider and captions -->
  <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
@@ -68,6 +90,8 @@
         <h2>Donate Now and Feed a Friend</h2>
      </div>
   </div>
+  </div> 
+  <!-- when run through ai for any other errors it told me to clsoe one more div here -->
   <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
     <span class="carousel-control-prev-icon" aria-hidden="true"></span>
     <span class="sr-only">Previous</span>
@@ -83,38 +107,39 @@
  wanted to add the descriptions, otherwise it feels like the user may miss out on part of the expierence since the built pages are
  basically navigation to more in-depth pages later on -->
 <section class="animals">
-    <h3>Meet the Animals</h3>
+    <h2>Meet the Animals</h2>
 
-    <h4>Dogs</h4>
+    <h3>Dogs</h3>
     <img src="images/homepage-dogs.png" alt="Duck Toller Dog">
 
-    <h4>Cats</h4>
+    <h3>Cats</h3>
     <img src="images/homepage-cats.png" alt="Tabby Cat">
 
-    <h4>Rabbits</h4>
+    <h3>Rabbits</h3>
     <img src="images/homepage-bunnies.png" alt="Grey and white rabbit">
 
-    <h4>Fairy Tails Success Stories</h4>
+    <h3>Fairy Tails Success Stories</h3>
     <img src="images/fairy-tails-cat-sweaters.jpeg" alt="a cat peaking out of a pile of sweaters">
 
-    <h4>Foster Opportunities</h4>
+    <h3>Foster Opportunities</h3>
     <img src="images/foster-opprtunities.jpeg" alt="a dog being bopped on the nose by a cat">
 
 
 </section>
-    <section class="spotlight">
-        <img src="images/spotlight.png" alt="spotlight">
-        <img src="images/spotlight.png" alt="spotlight">
-        <h5>Spotlight Of the Month</h5>
-        <h6>Charlie</h6>
+<!-- removed spotlight from alt tags since this image truly is decorative and does nto need to be read by a screenreader -->
+    <section id="spotlight" class="spotlight">
+        <img src="images/spotlight.png" alt="">
+        <img src="images/spotlight.png" alt="">
+        <h2>Spotlight Of the Month</h2>
+        <h3>Charlie</h3>
         <img src="images/woodstock-spotlight.png" alt="Charlie the dog">
         <p>A free spirit with the heart of a champion. Charlie (5 years old) was brought to us malnourished and scared. In just 4 short months he has come along way! Friendly and charming he makes friends quick. He’s a good listener and would pair best with a young family who can keep up with his energy.</p>
-        <button>Learn More</button>
+        <button type="button" aria-label="Learn more about Charlie">Learn More</button>
 
         <!-- the adopt now button is an image so i converted it to an svg in illustrator than nserted the code
          i asked google gemini if i did this properly and it told me to add aria so screen readers don't get confused and to remove the first 
          line of code to avoid having the white background -->
-<button type="button" class="paw-btn adopt-btn">
+<button aria-label="Adopt Charlie now" type="button" class="paw-btn adopt-btn">
 <svg id="paw-print" class="pawprint" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 929.52 929.52" aria-hidden="true">
   <!-- Generator: Adobe Illustrator 30.5.1, SVG Export Plug-In . SVG Version: 2.1.4 Build 3)  -->
   <defs>
@@ -133,33 +158,37 @@
 </svg>
 <span class="paw-btn-text">Adopt Now</span>
 </button>
-       <img src="images/spotlight.png" alt="spotlight">
-       <img src="images/spotlight.png" alt="spotlight">
+       <img src="images/spotlight.png" alt="">
+       <img src="images/spotlight.png" alt="">
 
     </section>
 
-    <section class="education">
-        <h4>Guide Books</h4>
+    <section id="education" class="education">
+        <h2>Education</h2>
+        <h3>Guide Books</h3>
         <img src="images/homepage-guidebook.png" alt="Dog wearing glasses and reading a book">
 
-        <h4>Workshops</h4>
+        <h3>Workshops</h3>
         <img src="images/homepage-workshops.png" alt="Cat waving a paw">
     </section>
+    </main>
 
     <!-- added navigation to footer, though none of the pages are currently active, following web design layout -->
 
     <footer>
-        <nav>
+      <!-- removed what i felt was extra aria then ran through ai to check, it suggested i add label to the footer nav
+       to differentiate it from the primary nav -->
+        <nav aria-label="Footer navigation">
             <ul>
-                <li><a href="about-us" aria-label="about-us">About Us</a></li>
-                <li><a href="careers" aria-label="careers">Careers</a></li>
-                <li><a href="location" aria-label="location">Location</a></li>
-                <li><a href="adopt" aria-label="adopt">Adopt</a></li>
-                <li><a href="donate" aria-label="donate">Donate</a></li>
-                <li><a href="contact-us" aria-label="contact-us">Contact Us</a></li>
-                <li><a href="policy" aria-label="policy">Policy</a></li>
-                <li><a href="social" aria-label="social">Social</a></li>
-                <li><a href="transperency" aria-label="transparency">Transparency</a></li>
+                <li><a href="about-us">About Us</a></li>
+                <li><a href="careers" >Careers</a></li>
+                <li><a href="location" >Location</a></li>
+                <li><a href="adopt" >Adopt</a></li>
+                <li><a href="donate" >Donate</a></li>
+                <li><a href="contact-us">Contact Us</a></li>
+                <li><a href="policy" >Policy</a></li>
+                <li><a href="social" >Social</a></li>
+                <li><a href="transparency">Transparency</a></li>
             </ul>
         </nav>
         <!-- added copyright to footer and image of social media icons, they weren't clickable in 
@@ -172,7 +201,7 @@
      asked google gemini how to do this with an svg file - i wrote out the code and copy and pasted the same svg from before
      since its the same imagery -->
     </div>
-    <a href="#top" class="back-to-top" aria-label="back to top">
+    <a href="#top" class="paw-btn back-to-top">
       <svg id="back-2-top" class="pawprint" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 929.52 929.52" aria-hidden="true">
   <!-- Generator: Adobe Illustrator 30.5.1, SVG Export Plug-In . SVG Version: 2.1.4 Build 3)  -->
   <defs>
