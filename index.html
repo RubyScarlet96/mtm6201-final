@@ -40,18 +40,36 @@ Capitalized the first word of all aria-label values in index.html.
     </nav>
   <!-- made a class conatiner for the page, added in the loho and header information -->
     <div class="container">
+      <div class="header-wrap">
     <header>
+      <a href="index.html" class="home-link">
         <img src="images/logo-pawsitive-futures-logo.png" alt="Pawsitive Futures Logo"> 
         <h1>Pawsitive Futures</h1>
+        </a>
         <!-- added classses to buttons to target in css -->
         <button type="button" class="adopt-btn">Adopt Now</button>
         <button type="button" class="donate-btn">Donate Now</button>
     </header>
+
+    <!-- THIS was taken from google gemini - how to build Mobile-only hamburger button -->
+    <button
+      type="button"
+      class="hamburger"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="main-nav"
+    >
+      ☰
+    </button>
     
     <!-- created mani navigation, adding links to the built pages 
      removed extra aria labels, then ran through ai to see if i was missing any or had more to get rid of
      it told me to add labels to prmary nav and footer nav-->
     <nav id="main-nav" aria-label="Primary navigation">
+        <!--THIS was taken from google gemini for Mobile-only close button inside the dropdown card -->
+    <button type="button" class="close-menu" aria-label="Close navigation menu">
+      &times;
+    </button>
         <ul>
            <!-- i asked google gemini why my page wasn't maintaininng active status 
        it said because the html doesn't know what page your on so i need to add an active class to 
@@ -66,6 +84,7 @@ Capitalized the first word of all aria-label values in index.html.
         </ul>
         
     </nav>
+    </div>
 
     <main id="main-content">
 
@@ -78,21 +97,21 @@ Capitalized the first word of all aria-label values in index.html.
   </ol>
   <div class="carousel-inner">
     <div class="carousel-item active">
-      <img class="d-block w-100" src="images/hero-slide-1.png" alt="Dog laying Down">
-       <div class="carousel-caption d-none d-md-block">
+      <img class="dog1" src="images/hero-slide-1.png" alt="Dog laying Down">
+       <div class="carousel-caption ">
         <h2>Adopt Now</h2>
        </div>
     </div>
     <div class="carousel-item">
-      <img class="d-block w-100" src="images/hero-slide-2.png" alt="Woman doing yoga with a cat">
-       <div class="carousel-caption d-none d-md-block">
-        <h2>Jan 17<sup>th</sup> Cat Yoga</h2>
+      <img class="cat2" src="images/hero-slide-2.png" alt="Woman doing yoga with a cat">
+       <div class="carousel-caption">
+        <h2>Jan 17<sup>th</sup><br>Cat Yoga</h2>
        </div>
     </div>
     <div class="carousel-item">
-      <img class="d-block w-100" src="images/hero-slide-3.png" alt="Three Bunnies">
-     <div class="carousel-caption d-none d-md-block">
-        <h2>Donate Now and Feed a Friend</h2>
+      <img class="bunny3" src="images/hero-slide-3.png" alt="Three Bunnies">
+     <div class="carousel-caption">
+        <h2>Donate Now and<br> Feed a Friend</h2>
      </div>
   </div>
   </div> 
@@ -114,20 +133,30 @@ Capitalized the first word of all aria-label values in index.html.
 <section class="animals">
     <h2>Meet the Animals</h2>
 
+    <div class="animalcard">
     <h3>Dogs</h3>
     <img src="images/homepage-dogs.png" alt="Duck Toller Dog">
+    </div>
 
+    <div class="animalcard">
     <h3>Cats</h3>
     <img src="images/homepage-cats.png" alt="Tabby Cat">
+    </div>
 
+    <div class="animalcard">
     <h3>Rabbits</h3>
     <img src="images/homepage-bunnies.png" alt="Grey and white rabbit">
+    </div>
 
+    <div class="fairytails">
     <h3>Fairy Tails Success Stories</h3>
     <img src="images/fairy-tails-cat-sweaters.jpeg" alt="a cat peaking out of a pile of sweaters">
+    </div>
 
+    <div class="fosteropp">
     <h3>Foster Opportunities</h3>
     <img src="images/foster-opprtunities.jpeg" alt="a dog being bopped on the nose by a cat">
+    </div>
 
 
 </section>
@@ -228,6 +257,35 @@ Capitalized the first word of all aria-label values in index.html.
     <!-- adding the javascript to make the hero banner work -->
     <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- THIS IS THE JAVASCRIPT FOR THE HAMBURGER MENU -->
+ <script>
+  const hamburger = document.querySelector(".hamburger");
+  const closeMenu = document.querySelector(".close-menu");
+  const mainNav = document.querySelector("#main-nav");
+
+  function setMenuOpen(isOpen) {
+    mainNav.classList.toggle("is-open", isOpen);
+    hamburger.setAttribute("aria-expanded", String(isOpen));
+  }
+
+  hamburger.addEventListener("click", () => {
+    const isCurrentlyOpen = mainNav.classList.contains("is-open");
+    setMenuOpen(!isCurrentlyOpen);
+  });
+
+  closeMenu.addEventListener("click", () => {
+    setMenuOpen(false);
+    hamburger.focus();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && mainNav.classList.contains("is-open")) {
+      setMenuOpen(false);
+      hamburger.focus();
+    }
+  });
+</script>
 
 
 </body>

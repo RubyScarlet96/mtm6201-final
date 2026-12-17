@@ -84,12 +84,14 @@ table {
   font-style: normal;
 }
 
-/* END OF RESET */
+
 /* set container max width and align items center, add background color */
 
 .container{
-  max-width: 1200px;
+  /* max-width: 1200px; */
+  width:100%;
   margin: 0 auto;
+  padding: 0;
   background-color: #fff7dd;
   align-items: center;
 }
@@ -98,13 +100,12 @@ table {
 
 .skip-link {
   position: absolute;
-  top: absolute;
   left: -9999px;
 }
 
 /* apply font styles */
 h1, h2, button, a{
-  font-family: "basic-regular", georgia, serif;
+  font-family: "Basic", georgia, serif;
 }
 
 h2{
@@ -112,12 +113,12 @@ h2{
 }
 
 h3{
-  font-family: "imprima-regular", sans-serif;
+  font-family: "Imprima", sans-serif;
   color: #fff7dd;
 }
 
 p{
-  font-family: "athiti-regular", times, serif;
+  font-family: "Athiti", times, serif;
 }
 
 /* add in coloured backgrounds and text colours*/
@@ -183,6 +184,10 @@ button:active{
 }
 .banner h2{
   color: #FFF7DD;
+}
+
+.impact h3, .impact p{
+  color: #A66100;
 }
 
 .current-needs{
@@ -262,8 +267,23 @@ footer{
   background-color: #F0BA6E; 
   color:black;
 }
+/* remove style from home page link
+add inline-flex display so logo and brand line up side- by side */
 
-/* style nav */
+.home-link{
+  text-decoration: none;
+  color: #000000;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* THIS was taken from google gemini to Hide mobile controls on desktop */
+.hamburger,
+.close-menu {
+  display: none;
+}
+
+/* colour nav */
 ul li a{
   text-decoration: none;
   color: #000000;
@@ -284,4 +304,268 @@ ul li a{
 #main-nav li a:active{
   background-color: #a66100;
   color: #fff7dd;
+}
+
+/* style nav  with display flex to put things in a row, add justify content space between so they align
+with screen width*/
+
+#main-nav ul{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 100%;
+}
+
+
+/* THIS IS THE BEGINNING OF CSS FOR HAMBUGER MENU FROM GOOGLE GEMINI Mobile-only hamburger & dropdown card 
+i changed the media width to 900px though*/
+.header-wrap {
+  position: relative;
+}
+
+
+@media (max-width: 900px) {
+  .hamburger {
+    display: inline-block;
+    background: transparent;
+    border: none;
+    font-size: 1.75rem;
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+  }
+
+  /* Opens on the left directly over the hamburger button */
+   #main-nav {
+    display: none;
+    position: absolute;
+    top: 9.2rem;
+    left: 0;
+    width: 220px;
+    background-color: #fff7dd;
+    border: 1px solid #b5afa1;
+    border-radius: 4px;
+    padding: 0.5rem 0.75rem 1.25rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    z-index: 1050;
+  }
+
+  #main-nav.is-open {
+    display: block;
+  }
+
+  /* Places the × on the top-left right over the hamburger icon */
+  .close-menu {
+    display: block;
+    margin-right: auto;
+    margin-left: 0;
+    margin-bottom: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: #000000;
+    cursor: pointer;
+  }
+
+  #main-nav ul {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  #main-nav li a {
+    display: block;
+    background-color: transparent;
+    padding: 0.45rem 0.6rem;
+    border-radius: 2px;
+  }
+
+  #main-nav li a:hover {
+    background-color: #ed8319;
+  }
+
+  #main-nav li a.active,
+  #main-nav li a:active {
+    background-color: #a66100;
+    color: #fff7dd;
+  }
+
+  /* THIS IS THE END OF THE HAMBURGER MENU SET UP FROM GOOGLE GEMINI */
+/* style all buttons for mobile use - font size, radius, remove borders and center items with padding
+set min-width so all buttons remain the same size */
+
+/* added postion relative and adjusted px for bottom to come in alignment better with hamburger menu */
+  button{
+    font-size: 14px;
+    border: none;
+    border-radius: 12px;
+    padding: 5px 15px;
+    align-items: center;
+    justify-content: center;
+    min-width:110px;
+    position: relative;
+    bottom: 15px;
+  }
+/* main h2 style, needs to be above header so it doesn't over ride the carousel layout */
+  h2{
+  display: flex;
+  font-size: 30px;
+  justify-content: center;
+  text-shadow:  .5px .5px .5px rgba(0, 0, 0, 0.25);
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+  /* style header so there is padding at the top the logo and h1 are similar in size and the buttons for adopt now and donate 
+  are centered under logo and h1 - use display flex wrap */
+header{
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+.home-link{
+  flex-basis: 100%;
+  display: flex;
+  justify-content: center;
+  padding-top: 40px;
+  padding-left: 3px;
+  padding-right: 3px;
+  padding-bottom: 15px;
+  
+}
+/* couldn't get hamburger menu into alignment
+chat wasn't helping - then i played around a bit with position and asked gemini to help
+i was doing position-anchor it said absolute would work better and to also add position relative to the header
+so i adjusted the left and bottom as needed */
+
+.hamburger{
+  position: absolute;
+  left:-40px;
+  bottom: 8px;
+}
+
+header img {
+  width: 30px;
+  height: auto;
+}
+
+header h1{
+  font-size: 20px;
+}
+
+#carouselExampleIndicators {
+  padding: 10px;
+}
+
+/* asked gemini how to add text shadow */
+#carouselExampleIndicators h2{
+  font-size: 30px;
+  color: #FFF7DD;
+  justify-content: left;
+  text-shadow:  2px 3px 5px rgba(0, 0, 0, 0.75);
+}
+
+/* added brightness filter so text shows up better, broder-radius to round corners of carousel to match images */
+#carouselExampleIndicators img{
+  border-radius: 10px;
+  width:100%;
+  filter: brightness(85%);
+}
+
+/* meet the animals section has images all in a row -  adjust width for phone screens with height on auto, margin 0 auot to align center,
+border radius for corneers and filter brightness for text overlay. */
+
+.animalcard, .fosteropp, .fairytails {
+  position:relative;
+  width:100%;
+  max-width: 360px;
+  margin: 0 auto;
+
+}
+.animals img{
+  width:100%;
+  height:auto;
+  display: block;
+  border-radius: 10px;
+  filter: brightness(80%);
+  padding: 5px;
+}
+
+/* asked gemini how to get the text on top since padding wasn't working like it did on the mid-term, couldn't use grid ,
+gemini said to use z-index and position - absoloute here and relative on the cards */
+.animals h3{
+  position:absolute;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  text-align: center;
+  padding: 5px;
+  font-size: 40px;
+  color: #FFF7DD;
+  text-shadow:  2px 3px 5px rgba(0, 0, 0, 0.75);
+}
+
+/* adjusted image so i can see what i'm doing with the spotlights
+this is the correct size - the width 100% with a max-width so everything is uniform and works on all screens
+added border radius - this image has no text on it so no need for shading */
+.spotlight > img[src="images/woodstock-spotlight.png"] {
+  width:100%;
+  height:auto;
+  max-width: 280px;
+  border-radius: 10px;
+}
+
+/* asked gemini how to get the spotlight images in the corners of this section it told me to do positon relative with
+display flex, then target the images indiviually. adjusting them using nth child */
+.spotlight{
+  position: relative;
+  width:100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+
+}
+
+/* adjusted width so sizes are accurate to mockup */
+.spotlight > img[src="images/spotlight.png"] {
+  position: absolute;
+  width: 100px;
+  height: auto;
+  pointer-events: none;
+}
+
+/* Top-left spotlight (1st image) - adjusted left to line up where i want */
+.spotlight > img[src="images/spotlight.png"]:nth-of-type(1) {
+  top: 12px;
+  left: -30px;
+}
+
+/* adjusted left and added scaleX -1 to flip on the horizontal axis */
+.spotlight > img[src="images/spotlight.png"]:nth-of-type(2) {
+  top: 12px;
+  right: -30px;
+  transform: scaleX(-1);
+}
+
+/* not sure why 3nth child doesn't work but 4 and 5 do so thats what i used
+i think maybe because theres a button in between them
+i changed the top to bottom for easier translation adjustments 
+added rotation 180deg so it faces the correct direction*/
+.spotlight > img[src="images/spotlight.png"]:nth-of-type(4) {
+  bottom: 12px;
+  right: -30px;
+  transform: rotate(180deg);
+}
+
+.spotlight > img[src="images/spotlight.png"]:nth-of-type(5) {
+  bottom: 12px;
+  left: -30px;
+  transform: scaleY(-1);
+}
+
+
 }

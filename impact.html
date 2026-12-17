@@ -35,16 +35,33 @@ other ai prompt: Remove dashes from all alt text in impact.html. after consultin
     </nav>
     <!-- added id top for anchor tag to work -->
      <div class="container">
+         <div class="header-wrap">
     <header>
+        <!-- THIS was taken from google gemini - how to build Mobile-only hamburger button -->
+    <button
+      type="button"
+      class="hamburger"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="main-nav"
+    >
+      ☰
+    </button>
         <!-- put in header info including logo -->
+         <a href="index.html" class="home-link">
         <img src="images/logo-pawsitive-futures-logo.png" alt="Pawsitive Futures Logo"> 
         <h1>Pawsitive Futures</h1>
+        </a>
         <button type="button" class="adopt-btn">Adopt Now</button>
         <button type="button" class="donate-btn">Donate Now</button>
     </header>
  
     <nav id="main-nav" aria-label="Main Navigation">
         <!-- created navigation menu with links to built pages -->
+             <!--THIS was taken from google gemini for Mobile-only close button inside the dropdown card -->
+    <button type="button" class="close-menu" aria-label="Close navigation menu">
+      &times;
+    </button>
         <ul>
             <li><a href="index.html" >Homepage</a></li>
             <li><a href="about-us" >About Us</a></li>
@@ -56,6 +73,7 @@ other ai prompt: Remove dashes from all alt text in impact.html. after consultin
         </ul>
         
     </nav>
+    </div>
 <!-- created structure and sections based on web design - inserted appropirate images and text -->
 
 <!-- added banner here and same with get involved to traget the banner in css -->
@@ -200,5 +218,34 @@ other ai prompt: Remove dashes from all alt text in impact.html. after consultin
 </svg>
  <span class="paw-btn-text">Back to Top</span>
     </a>
+    <!-- THIS IS THE JAVASCRIPT FOR THE HAMBURGER MENU -->
+ <script>
+  const hamburger = document.querySelector(".hamburger");
+  const closeMenu = document.querySelector(".close-menu");
+  const mainNav = document.querySelector("#main-nav");
+
+  function setMenuOpen(isOpen) {
+    mainNav.classList.toggle("is-open", isOpen);
+    hamburger.setAttribute("aria-expanded", String(isOpen));
+  }
+
+  hamburger.addEventListener("click", () => {
+    const isCurrentlyOpen = mainNav.classList.contains("is-open");
+    setMenuOpen(!isCurrentlyOpen);
+  });
+
+  closeMenu.addEventListener("click", () => {
+    setMenuOpen(false);
+    hamburger.focus();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && mainNav.classList.contains("is-open")) {
+      setMenuOpen(false);
+      hamburger.focus();
+    }
+  });
+</script>
+
 </body>
 </html>
