@@ -1207,4 +1207,39 @@ header h1 {
   right: 45px;
 }
 
+.education{
+  display: flex;
+  flex-direction: row;
+}
+
+.education img{
+  margin: 0;
+  padding: 0;
+  width: 450px;
+  height: 325px;
+  position: relative;
+  right: 47px;
+}
+
+.spotlight h3{
+  font-size: 60px;
+}
+
+.spotlight img[src="images/woodstock-spotlight.png"]{
+  width: 100%;
+  max-width: 500px;
+}
+
+.spotlight p{
+  font-size: 25px;
+  line-height: 35px;
+}
+
+.spotlight button:not(.paw-btn){
+  padding: 5px 15px;
+  border-radius: 10px;
+  position: relative;
+  left: 200px;
+}
+
 }
