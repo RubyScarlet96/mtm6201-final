@@ -258,6 +258,16 @@ button:active{
   color: #fff7dd;
 }
 
+.support {
+  background-color: #F0BA6E;
+}
+
+.support h2 {
+  color: #FFF7DD;
+  text-shadow:  .5px .5px .5px rgba(0, 0, 0, 0.25);
+
+}
+
 .events h2{
   color: #fff7dd;
 }
@@ -561,7 +571,7 @@ border radius for corneers and filter brightness for text overlay. */
   margin: 0 auto;
 
 }
-.animals img, .education img{
+.animals img, .education img, .support img{
   width:100%;
   height:auto;
   display: block;
@@ -572,7 +582,7 @@ border radius for corneers and filter brightness for text overlay. */
 
 /* asked gemini how to get the text on top since padding wasn't working like it did on the mid-term, couldn't use grid ,
 gemini said to use z-index and position - absoloute here and relative on the cards */
-.animals h3, .education h3{
+.animals h3, .education h3, .support h3{
   position:absolute;
   left: 0;
   right: 0;
@@ -743,5 +753,138 @@ added rotation 180deg so it faces the correct direction*/
   text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
   pointer-events: none;
 }
+/* end of assiatnce from gemini */
+
+/* to display the content in one column i need to assign display flex with the direction of column then align the items so the 
+image is centered then align the text so it's also centered like the mockup */
+.get-involved{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-bottom: 30px;
+}
+
+/* add colour and size to font, font weight and text shadow, added margin for spacing*/
+.get-involved h3{
+  color: #a66100;
+  font-size: 35px;
+  font-weight: 600;
+  text-shadow: 0.5px 0.5px 0.5px rgba(0, 0, 0, 0.25);
+  margin: 10px;
+}
+
+/* adjusted height and width, asked gemini how to make it a circle - it said to add the border radius of 
+50% then use object-fit: cover so the image isn't stretched
+i then added the light border featured around the mockups - when doing this i also changed the order of the html
+so i don't have to order a bunch of things in flex
+then added a margin of 10px to create space
+for some odd reason the images were flipped compared to the mockup so i also did a flip on the x-axis */
+.get-involved img{
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: solid 1px #A66100;
+  margin: 10px;
+  transform: scaleX(-1);
+}
+
+/* i noticed the image wasn't cropped the same so i asked gemini how to fix it and this was the suggestion */
+.get-involved img:nth-of-type(2) {
+  object-position: 90% center; 
+}
+/* used position relative to move button below text instead of over top, added margin for spacing */
+.get-involved button{
+  position: relative;
+  bottom: -5px;
+  margin: 8px;
+}
+
+/* added padding to text- styling is already applied to p above  */
+.get-involved p{
+  padding-left: 16px;
+  padding-right: 16px;
+  padding-top: 10px;
+}
+
+.support{
+  padding-bottom: 20px;
+}
+
+/* styled support header */
+.support h2{
+  font-size: 40px;
+  text-shadow: 1px 1px 1px #a66100;
+}
+
+/* created cards for careers, applied flex direction column so it all aligns in a row */
+.careercard{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* styled images - sizing was different then others and these have a border so they were styled seperatly 
+from the other cards */
+
+.careercard img {
+  width:100%;
+  max-width: 320px;
+  height:auto;
+  display: block;
+  border-radius: 10px;
+  filter: brightness(80%);
+  border: solid 1px #A66100;
+  margin: 10px;
+
+}
+
+/* the paragraphs were falling into a line even though span was applied so they needed to be directly targeted
+by flex and flex direction, align items so they are verticaly centered and justify so they are horizonatally centereed */
+.careercard p{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* button was overtop text so used position to adjust and margin to leave spacing below  */
+
+.careercard button{
+  position: relative;
+  top:9px;
+  margin-bottom: 20px;
+}
+
+/* added so i can target the text through position to lay on top */
+.events {
+  position: relative;
+}
+
+/* image block display with 100% width so it falls into alignment with the edges of the screen */
+.events img{
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* so i can place the h2 on top of the image, i am moving it to position absolute 
+50% for top, left, and -50s for transform so its centered */
+.events h2{
+  position:absolute;
+  top:50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* for some reason the footer was showing a white gap on this page only gemini said to fix using margin
+but i didn't want it effecting how the other pages looked so i specfically trageted it on this page */
+.get-involved-pg footer{
+  margin: 0;
+}
+
+
 
 }
