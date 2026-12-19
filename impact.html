@@ -21,7 +21,7 @@ all major section headings also h2
 items within those sections are h3 
 
 other ai prompt: Remove dashes from all alt text in impact.html. after consulting google gemini on what needs to be fixed-->
-<body id="top">
+<body id="top" class="impact-pg">
        <!-- started skip links 
         completed skip liks, adding ids to each section-->
     <nav class="skip-link" aria-label="Skip links">
@@ -85,18 +85,28 @@ other ai prompt: Remove dashes from all alt text in impact.html. after consultin
      was a . in between before the b in youtube and when i went to fix that visual studio code prompted me to add the embed part, 
      which i did -->
 <section class="impact">
-    <iframe src="https://youtube.com/embed/mTkFsaahoyw" title="Pawsitive Futures Impact Video"></iframe>
-    <h3>Your Help Matters</h3>
 
+    <iframe src="https://youtube.com/embed/mTkFsaahoyw" title="Pawsitive Futures Impact Video"></iframe>
+    <h2>Your Help Matters</h2>
+    
+    <section class="cards">
+    <div class="impactcards">
     <h3>233</h3>
     <img src="images/adoptions-icon.png" alt="Adoptions">
     <p>Adoptions</p>
+    </div>
+    <div class="impactcards">
     <h3>518</h3>
     <img src="images/pet-food-icon.png" alt="Pet food">
     <p>Bags of Food</p>
+    </div>
+    <div class="impactcards">
     <h3>300</h3>
     <img src="images/medical-icon.png" alt="Medical">
     <p>Surgeries</p>
+    </div>
+
+</section> 
 
     <p>*This year, from your help and donations!</p>
     </section>
@@ -133,12 +143,15 @@ other ai prompt: Remove dashes from all alt text in impact.html. after consultin
         <h2>Donate Now</h2>
         <p>Our animals need constant care, even a little donation goes a long way! Help us reach this years donation goal of $500,000</p>
         <img src="images/donationjar.png" alt="donationjar">
+        <div class="buttongroup">
         <button type="button">Donate $10</button>
         <button type="button">Donate $20</button>
         <button type="button">Donate $50</button>
         <button type="button">Custom</button>
+        </div>
         <p>*minimum donation for tax receipt is $10</p>
     </section>
+
 
     <section id="success-stories" class="fairy-tails">
         <h2>Fairy Tails</h2>
@@ -161,17 +174,25 @@ other ai prompt: Remove dashes from all alt text in impact.html. after consultin
     <section id="strategy" class="strategy">
         <h2>Strategy and Milestones</h2>
         <img src="images/Strategy.png" alt="Strategy and milestones">
+        <div class="buttongroup">
         <button type="button" class="donate-btn">Donate Now</button>
         <button type="button" aria-label="Learn more about strategy and milestones" class="adopt-btn">Learn More</button>
+        </div>
     </section>
 
     <section id="reports" class="reports">
         <h2>Reports & Plans For Success</h2>
         <button type="button">Become A Sponsor</button>
+        <div class="reportcards">
+         <div class="plans">
         <h3>Strategic Plans</h3>
         <img src="images/strategic-plans-dog.jpeg" alt="Strategic plans dog">
+         </div>
+          <div class="plans">
         <h3>Annual Reports</h3>
         <img src="images/annual-reports-cat.png" alt="Annual reports cat">
+        </div>
+        </div>
     </section>
     </main>
 
