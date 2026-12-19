@@ -410,7 +410,7 @@ a media query and to also put in the html, body thing above this so my negative 
 }
 
 
-@media (min-width: 319px) {
+@media (min-width: 319px) and (max-width: 899px) {
   .hamburger {
     display: inline-block;
     background: transparent;
@@ -541,7 +541,10 @@ header img {
 header h1{
   font-size: 20px;
 }
+}
 
+  @media (min-width: 319px) {
+    
 #carouselExampleIndicators {
   padding: 10px;
 }
@@ -1130,5 +1133,6 @@ space evenly so it matches the mockups */
 }
 
 @media (min-width: 900px) {
-  
+
+
 }
